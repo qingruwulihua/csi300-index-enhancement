@@ -1,0 +1,40 @@
+{
+  "n_stock_days": 290394,
+  "n_bars_total": 13938912,
+  "io_load_seconds": 3.615,
+  "compute_seconds": {
+    "python_loop_10k_subset": 0.2782,
+    "python_loop_extrapolated_full": 8.079,
+    "numpy_vectorized_batch": 0.2312,
+    "cpp17_1thread": 0.1052,
+    "cpp17_8threads": 0.0198
+  },
+  "speedup": {
+    "cpp1t_vs_python_loop": 76.8,
+    "cpp8t_vs_python_loop": 408.9,
+    "cpp1t_vs_numpy_batch": 2.2,
+    "cpp8t_vs_numpy_batch": 11.7
+  },
+  "max_abs_diff_vs_parquet_non_tie": {
+    "cpp_1t": {
+      "tail_ret_30m": 0.0,
+      "tail_amt_ratio_30m": 1.1102230246251565e-16,
+      "open_ret_30m": 0.0,
+      "intraday_pv_corr": 2.220446049250313e-15,
+      "up_down_vol_asym": 1.1102230246251565e-15,
+      "close_vwap_dev": 8.881784197001252e-16,
+      "smart_amt_ret": 8.881784197001252e-16
+    },
+    "cpp_8t": {
+      "tail_ret_30m": 0.0,
+      "tail_amt_ratio_30m": 1.1102230246251565e-16,
+      "open_ret_30m": 0.0,
+      "intraday_pv_corr": 2.220446049250313e-15,
+      "up_down_vol_asym": 1.1102230246251565e-15,
+      "close_vwap_dev": 8.881784197001252e-16,
+      "smart_amt_ret": 8.881784197001252e-16
+    }
+  },
+  "smart_amt_ret_exact_amount_tie_days": 3,
+  "parity_pass_lt_1e12": true
+}

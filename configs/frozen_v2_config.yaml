@@ -1,0 +1,73 @@
+version: v2
+exp_config: configs/exp_config_v2.yaml
+instruments_verified: csi300_verified_v2
+instruments_quotes: csi300_quotes_v2
+horizon: 3d_open
+horizon_days: 3
+seeds:
+- 42
+- 102
+- 202
+- 302
+- 402
+kept_v2_features:
+- tail_ret_orth
+- tail_amt_abn_20d
+- tail_shock_x_abn_vol
+- tail_ret_ewma_5d
+- tail_ret_dev_5d
+- tail_vol_ratio
+selected_winner: Res_Cond_3D_g0.75
+pre_registered_ablation:
+  best_gbdt_residual: Res_Cond_3D_g0.75
+  best_cnn_residual: Res_CNN1D_3D_g0.75
+n_total_dev_trials: 23
+stage1_lgb_params:
+  objective: regression
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  max_depth: 6
+  min_child_samples: 100
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  reg_alpha: 10.0
+  reg_lambda: 50.0
+  n_jobs: -1
+  verbose: -1
+  random_state: 42
+stage2_lgb_params:
+  objective: regression
+  n_estimators: 150
+  learning_rate: 0.03
+  num_leaves: 7
+  max_depth: 3
+  min_child_samples: 300
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  reg_alpha: 20.0
+  reg_lambda: 100.0
+  n_jobs: -1
+  verbose: -1
+exchange:
+  mode: board_aware_open_v2
+  deal_price: open
+  main_limit: 0.098
+  board20_limit: 0.195
+  open_cost: 0.0005
+  close_cost: 0.001
+  min_cost: 5.0
+strategy:
+  class: MembershipAwareTopkDropoutStrategy
+  topk: 30
+  n_drop: 5
+  benchmark: SH000300
+blind_test_protocol:
+  hac_lags: 10
+  bootstrap_block: 20
+  economic_threshold_ann_diff: 0.02
+artifact_sha256:
+  intraday_factors_v2_dev_prefix: 569a5ede4c56fabdeb7412920cee4a6be36911130f3f7f79c0701060593853db
+  exchange_v2_py: df858208dc5af6c81613a6a3e60258d6f10c06e5f18fca5db9dbd570b6b48f0a

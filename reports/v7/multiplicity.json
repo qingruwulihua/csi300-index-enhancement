@@ -1,0 +1,458 @@
+{
+  "n_tests": 63,
+  "alpha": 0.05,
+  "naive_significant_count": 3,
+  "bonferroni_significant_count": 0,
+  "bh_fdr_significant_count": 0,
+  "per_test": {
+    "guard_Main_vs_passive": {
+      "t_stat": 1.4855990473925533,
+      "p_value": 0.137835,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Main_vs_V6early": {
+      "t_stat": 0.404555657806831,
+      "p_value": 0.685928,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Main_vs_V6late": {
+      "t_stat": 0.19763743694499866,
+      "p_value": 0.843386,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Main_vs_shift": {
+      "t_stat": 0.25963432497078104,
+      "p_value": 0.795222,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Main_vs_V6early_direct": {
+      "t_stat": 0.4113781236330818,
+      "p_value": 0.680921,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Shift_vs_V6early": {
+      "t_stat": 0.8780519542232051,
+      "p_value": 0.380216,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Prior5_vs_passive": {
+      "t_stat": 1.422128755446625,
+      "p_value": 0.155434,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Prior5_vs_V6early": {
+      "t_stat": 0.2436888786267306,
+      "p_value": 0.807543,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5_vs_passive": {
+      "t_stat": 1.7647858588171004,
+      "p_value": 0.078035,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5_vs_V6early": {
+      "t_stat": 0.6911241911129705,
+      "p_value": 0.489716,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Fast_vs_passive": {
+      "t_stat": 1.2241803584506818,
+      "p_value": 0.221295,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Fast_vs_V6early": {
+      "t_stat": -0.10562856669673087,
+      "p_value": 0.915907,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_NewOnly_vs_passive": {
+      "t_stat": 0.669530791391151,
+      "p_value": 0.503377,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_NewOnly_vs_V6early": {
+      "t_stat": -0.6812292041015746,
+      "p_value": 0.495951,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5_vs_Prior5": {
+      "t_stat": 1.002151661221939,
+      "p_value": 0.316616,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Main_vs_Fast": {
+      "t_stat": 0.9765442492259069,
+      "p_value": 0.329132,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Main_vs_passive": {
+      "t_stat": 1.5329607896995001,
+      "p_value": 0.125737,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Main_vs_V6early": {
+      "t_stat": 0.3235917092590818,
+      "p_value": 0.746344,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Main_vs_V6late": {
+      "t_stat": 0.25373134309557605,
+      "p_value": 0.799778,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Main_vs_shift": {
+      "t_stat": 0.374449366626784,
+      "p_value": 0.708183,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Main_vs_V6early_direct": {
+      "t_stat": 0.33472034677588786,
+      "p_value": 0.737936,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Shift_vs_V6early": {
+      "t_stat": -0.36811392894054484,
+      "p_value": 0.712899,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Main_vs_passive": {
+      "t_stat": 1.3048238124697353,
+      "p_value": 0.192381,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Main_vs_V6early": {
+      "t_stat": 0.30323415310328955,
+      "p_value": 0.761801,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Main_vs_V6late": {
+      "t_stat": -0.15123315568539325,
+      "p_value": 0.879835,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Main_vs_shift": {
+      "t_stat": 0.1750946504579529,
+      "p_value": 0.861056,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Main_vs_V6early_direct": {
+      "t_stat": 0.35530821285929387,
+      "p_value": 0.722466,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Shift_vs_V6early": {
+      "t_stat": 0.7385797617172062,
+      "p_value": 0.460409,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_ShiftGuard_vs_Passive": {
+      "t_stat": 1.7648460759092532,
+      "p_value": 0.078025,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_ShiftGuard_vs_Early": {
+      "t_stat": 0.39003715621049034,
+      "p_value": 0.696628,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_ShiftGuard_vs_Shift": {
+      "t_stat": 0.08788286440912883,
+      "p_value": 0.929995,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainGuard_vs_Passive": {
+      "t_stat": 1.8327256246660006,
+      "p_value": 0.067267,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainGuard_vs_Early": {
+      "t_stat": 0.6515463587816752,
+      "p_value": 0.514907,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainGuard_vs_Main": {
+      "t_stat": 0.6678701733190113,
+      "p_value": 0.504436,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainGuard_vs_ShiftGuard": {
+      "t_stat": 0.5947287366105144,
+      "p_value": 0.552217,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Guard_vs_Passive": {
+      "t_stat": 2.131380213741435,
+      "p_value": 0.033405,
+      "naive_significant": true,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Guard_vs_Early": {
+      "t_stat": 1.046731221650025,
+      "p_value": 0.295584,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Guard_vs_Open5": {
+      "t_stat": 1.185127403644733,
+      "p_value": 0.236369,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Guard_vs_ShiftGuard": {
+      "t_stat": 1.0466026092661105,
+      "p_value": 0.295644,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_ShiftProtect_vs_Passive": {
+      "t_stat": 2.061053356072499,
+      "p_value": 0.039666,
+      "naive_significant": true,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_ShiftProtect_vs_Early": {
+      "t_stat": 0.6257549383322503,
+      "p_value": 0.531679,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_ShiftProtect_vs_Shift": {
+      "t_stat": 0.4168310052113993,
+      "p_value": 0.67693,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainProtect_vs_Passive": {
+      "t_stat": 1.544513378489504,
+      "p_value": 0.122915,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainProtect_vs_Early": {
+      "t_stat": -0.09613346883503303,
+      "p_value": 0.923442,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainProtect_vs_Main": {
+      "t_stat": -0.6784981193936974,
+      "p_value": 0.49768,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_MainProtect_vs_ShiftProtect": {
+      "t_stat": -0.5030346131155442,
+      "p_value": 0.615098,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Protect_vs_Passive": {
+      "t_stat": 1.7854912323071361,
+      "p_value": 0.074614,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Protect_vs_Early": {
+      "t_stat": 0.17953728664652788,
+      "p_value": 0.857568,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Protect_vs_Open5": {
+      "t_stat": -0.9467687459622884,
+      "p_value": 0.344083,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Protect_vs_ShiftProtect": {
+      "t_stat": -0.19233347168473214,
+      "p_value": 0.847537,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Open5Guard_vs_Passive": {
+      "t_stat": 1.8616192436954118,
+      "p_value": 0.063075,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Open5Guard_vs_ShiftGuard": {
+      "t_stat": 0.5881064935023889,
+      "p_value": 0.55665,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost5_Open5Guard_vs_Early": {
+      "t_stat": 0.6483097307456633,
+      "p_value": 0.516997,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Open5Guard_vs_Passive": {
+      "t_stat": 1.7164430979370882,
+      "p_value": 0.086523,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Open5Guard_vs_ShiftGuard": {
+      "t_stat": 0.46861366802882376,
+      "p_value": 0.639491,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "large_Open5Guard_vs_Early": {
+      "t_stat": 0.9087354740587221,
+      "p_value": 0.363802,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "delay10_Open5Guard_vs_Passive": {
+      "t_stat": 2.1634737201977288,
+      "p_value": 0.030842,
+      "naive_significant": true,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "delay10_Open5Guard_vs_ShiftGuard": {
+      "t_stat": 0.8287627318572461,
+      "p_value": 0.407521,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost10_Open5Guard_vs_Passive": {
+      "t_stat": 1.687296666732748,
+      "p_value": 0.091991,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "cost10_Open5Guard_vs_ShiftGuard": {
+      "t_stat": 0.012651880529003356,
+      "p_value": 0.989909,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Guard_vs_Late": {
+      "t_stat": 0.8722885926917543,
+      "p_value": 0.38335,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Open5Guard_cash_adjusted": {
+      "t_stat": 1.872933755718143,
+      "p_value": 0.061494,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    },
+    "guard_Shift_vs_Passive": {
+      "t_stat": 1.5887131048336136,
+      "p_value": 0.112576,
+      "naive_significant": false,
+      "significant_bonferroni": false,
+      "significant_bh_fdr": false
+    }
+  },
+  "flags": [
+    {
+      "severity": "fail",
+      "code": "significance_evaporates",
+      "detail": "naive |t|>=2.0 flagged 3/63 as significant; zero survive BH-FDR correction at alpha=0.05 \u2014 this batch's apparent significance is consistent with pure noise at this batch size"
+    }
+  ],
+  "verdict": "FAIL"
+}

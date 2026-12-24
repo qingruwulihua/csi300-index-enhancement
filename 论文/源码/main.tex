@@ -1,0 +1,436 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=24pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,caption,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\definecolor{ink}{HTML}{18293B}
+\definecolor{sea}{HTML}{006661}
+\definecolor{muted}{HTML}{455A6B}
+\definecolor{rulegray}{HTML}{B2C4C8}
+\definecolor{rust}{HTML}{97431E}
+\hypersetup{pdftitle={开盘量价信息与沪深300指数增强},pdfsubject={五分钟行情、隔夜预测和交易成本},pdfauthor={郭星宇},colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\newcommand{\sans}{\sffamily\heiti}
+\newcommand{\paperstrong}[1]{{\bfseries\heiti #1}}
+\newcommand{\paperhead}{开盘量价信息与沪深 300 指数增强}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\small\paperhead}
+\fancyhead[R]{\color{muted}\small 郭星宇\enspace \textbar\enspace 2026 年 12 月}
+\fancyfoot[C]{\color{muted}\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[C]{\color{muted}\small\thepage}}
+\ctexset{section={format=\raggedright\sans\bfseries\fontsize{15bp}{21bp}\selectfont\color{ink},number=\chinese{section},name={,、},aftername=\hspace{0pt},beforeskip=11pt,afterskip=6pt},
+subsection={format=\raggedright\sans\bfseries\fontsize{11.5bp}{16bp}\selectfont\color{sea},number=\chinese{subsection},name={（,）},aftername=\hspace{0pt},beforeskip=8pt,afterskip=3.5pt}}
+\DeclareCaptionFont{capfont}{\sffamily\heiti\bfseries\color{ink}\fontsize{10.3bp}{14bp}\selectfont}
+\captionsetup{font=capfont,hypcap=false,labelsep=quad,aboveskip=4pt,belowskip=4pt}
+\captionsetup[table]{position=top}
+\newcommand{\tfont}{\fontsize{9.7bp}{13bp}\selectfont\renewcommand{\arraystretch}{1.13}}
+\newcommand{\compactfont}{\fontsize{9.15bp}{12.0bp}\selectfont\renewcommand{\arraystretch}{1.14}}
+\newcommand{\note}[1]{\par\vspace{3pt}{\noindent\color{muted}\fontsize{9bp}{13.4bp}\selectfont 注\quad #1\par}}
+\newcommand{\citep}[1]{\textsuperscript{\cite{#1}}}
+\newcommand{\tabstart}[2]{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\centering\captionof{table}{#1}\label{#2}\tfont}
+\newcommand{\tabend}[1]{\par\raggedright\note{#1}\end{minipage}\par\addvspace{5pt}}
+\newcommand{\figstart}{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering}
+\newcommand{\figend}[3]{\par\captionof{figure}{#1}\label{#2}\raggedright\note{#3}\end{minipage}\par\addvspace{4pt}}
+\newcommand{\bpunit}{\,\mathrm{bp}}
+\newcommand{\ha}{\widehat{\alpha}}
+\newcommand{\ee}{\mathrm{EWM}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\mdn}{\operatorname{med}}
+\newcommand{\te}{\operatorname{TE}}
+\newcommand{\sunit}[1]{\multicolumn{1}{r}{#1}}
+\newcommand{\pcite}[1]{\ref{#1}}
+\newcommand{\phead}{组合 & 净超额 & 跟踪误差 & 信息比率 & 相对回撤 & 年换手 & 累计相对收益\\}
+\newcommand{\pstart}{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule \phead\midrule}
+\newcommand{\pend}{\bottomrule\end{tabular*}}
+\newcommand{\nextpage}{\par\clearpage}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\makeatletter
+\newcommand{\tabrows}[1]{\@@input #1 }
+\makeatother
+\linespread{1}
+\begin{document}
+\fontsize{10.75bp}{16.78bp}\selectfont
+\thispagestyle{opening}
+\begin{center}
+{\sans\bfseries\fontsize{21.7bp}{28bp}\selectfont\color{ink}\paperhead\par}
+\vspace{4pt}
+{\sans\fontsize{13.3bp}{18bp}\selectfont\color{sea}基于五分钟行情的预测检验与交易归因\par}
+\vspace{9pt}
+{\fontsize{11.9bp}{16bp}\selectfont 郭星宇\par}
+{\small\color{muted}复旦大学\quad 应用统计\qquad 2026 年 12 月\par}
+\end{center}
+\vspace{3pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}\par
+\begingroup\fontsize{10.2bp}{15.45bp}\selectfont
+\noindent\paperstrong{摘\quad 要}\quad
+开盘后十分钟的量价信息，能否在已有隔夜信号之外提高选股精度和扣费收益？本文使用沪深 300 历史成分股的五分钟行情，逐年扩窗训练梯度提升树，将信号观察、卖出和买入安排在不重叠的时间段。在 2024 年 1 月至 2026 年 11 月的 702 个交易日内，预设多期限组合相对同窗被动代理的年化净超额为 2.43\%，比原早盘组合高 0.34 个百分点，差异不显著（$p=0.686$）。在相同交易窗口和风险约束下，仅扩展五日模型输入后，五日收益的截面秩相关从 0.04787 变为 0.04768，组合年化净超额却提高 0.44 个百分点。以开盘价衡量的成交时点项改善 0.50 个百分点，其中 0.45 个百分点对应模型决策前已发生的价格变动。以 09:40 决策价重估，剩余差额仅 0.05 个百分点（$p=0.371$）。进一步收紧风险约束的探索组合取得 3.17\% 的年化净超额，考虑策略筛选后 $p=0.224$。结果表明，评估早盘信号需要把持仓选择与成交记账分开，现有样本尚不足以确认稳定的新增收益。
+
+\noindent\paperstrong{关键词}\quad 指数增强\quad 日内量价\quad 隔夜收益\quad 交易成本\quad 多重检验\par
+\endgroup
+\noindent{\color{rulegray}\rule{\linewidth}{.5pt}}\par
+\section{引言}
+在按收盘信息选股、次日开盘调仓的组合中，预测准确的隔夜上涨可能在买单成交之前就已经发生。把预测目标改为买入之后的隔夜收益，可以消除这一时间错位，却引出另一个问题。投资者需要持股穿过白天的交易时段，日内价格变化可能抵消夜间优势。本研究关心的是，等到开盘后再观察十分钟，所得信息是否值得推迟交易。
+
+等到 09:40 再作决策会同时改变信息集和交易机会。举例来说，某只股票开盘后迅速上涨，模型据此下调其分数，组合少买了这只股票。如果它在预定买入窗口成交价较高，减少买入会改善相对开盘价的成交损益，即使模型对未来五天的收益排序没有任何改进。仅对比新旧组合的净值无法判别这一差别。
+
+本文为此设置两层比较。第一层衡量整套研究方案相对原早盘策略是否改进，分别为各策略构造可交易的被动对照。第二层把决策时刻、训练样本、交易规则和风险预算固定，仅改变五日模型能看到的输入。前者回答组合替换的经济价值，后者更接近新增信息的边际价值。两者都采用逐日配对差进行推断。
+
+本文进一步利用每笔模拟交易的方向、数量和成交价，把相对开盘的成交差额拆到两个时段。第一段终止于模型完成观察的 09:40，第二段延伸到模拟成交时刻。如此可以直接检验，以开盘为参照观察到的优势，有多少在形成交易决策时已经出现。两次分解共用同一份账户记录，避免把更换参照价与调整策略混为一谈。
+
+研究保留了本轮开始前写下的主方案，以及查看主结果之后才提出的风险约束分支。本文将后者作为探索结果单列，并报告它对特定年份、交易费用与现金配置的依赖程度。
+
+\nextpage
+\section{相关研究与比较框架}
+\subsection{隔夜收益、盘中交易和可预测性}
+Lou、Polk 和 Skouras\citep{lou} 将交易策略回报拆分为隔夜与日内两部分，发现同一策略在两个时段的收益方向可能相反。在中国股票市场，Qiao 和 Dam\citep{qiao} 从次日可卖约束讨论开盘折价，Qiu、Huang 和 Jiang\citep{qiu} 考察了机构交易与日夜异象的关系。本文不识别投资者类型或制度变动的因果效应，只考察在指定交易规则下可由持仓账户获得的收益。
+
+Chu、Gu 和 Zhou\citep{chu} 使用开盘半小时的收益研究中国市场的日内动量和反转。本文缩短观察窗，并把评价对象从日内市场走势转为成分股未来持有期的相对排名。开盘跳空、前后两根五分钟线的反转和同期异常成交额都进入候选特征。即便开盘信号有助于判断当日价格路径，其对五日截面收益的预测能力仍需单独检验。
+
+\subsection{预测、组合构建与模型选择}
+Gu、Kelly 和 Xiu\citep{gu} 在资产收益预测中比较了包括树模型在内的多种非线性方法。本文使用同一梯度提升树算法进行特征消融，尽量避免将模型容量的变化混入数据增量。Novy-Marx 和 Velikov\citep{novy} 指出交易成本及降低换手的规则会改变异象的净表现。参照 Boyd 等\citep{boyd} 的组合优化框架，本文在下单前对风险和预计交易成本定价，回放时则按实际模拟成交量扣费。
+
+比较大量策略后再报告收益最高的版本，会改变统计量的参照分布。White\citep{white} 研究了使用同一样本反复选模的推断问题，Harvey、Liu 和 Zhu\citep{harvey} 将多重检验引入截面收益研究。本文区分主检验和探索性比较，联合抽样用同一组日期区块保留策略间相关性。
+
+\subsection{三个不同的收益差}
+令 $r^j_d$ 为策略 $j$ 在交易日 $d$ 的费后收益，$r^{P(j)}_d$ 为与它使用相同交易窗口、费率和本金的被动账户收益。令 $a^j_d=r^j_d-r^{P(j)}_d$。用 $M$ 表示多期限主方案，$E$ 表示原早盘组合，$O$ 和 $P$ 分别表示使用及不使用当日开盘特征的五日组合。三个年化估计量为
+\begin{equation}
+ \widehat\mu_M=252\,\overline{a^M},\qquad
+ \widehat\Delta_{\rm total}=252\,\overline{(a^M-a^E)},\qquad
+ \widehat\Delta_{\rm open}=252\,\overline{(a^O-a^P)}.
+ \label{eq:contrasts}
+\end{equation}
+第一项衡量主方案相对被动持有的增益。第二项允许主方案与原早盘组合使用各自的交易时段，两个被动账户会吸收部分共同的窗口影响。第三项的两个组合共用被动账户，被动收益逐日相消，因而可以直接比较主动账户的净收益。
+
+主检验在本轮模型评分前固定为前两项。第三项是预先列出的辅助对照。原早盘组合是上一轮研究在同一段历史中选出的隔夜增强方案，后两项的含义均限于给定的交易规则和历史样本。即使模型只用过去的数据训练，研究者仍已见过评价期的市场表现。
+
+\subsection{对照策略的由来}
+早期研究直接持有排名前 30 的股票。2025 年评价中，加入七个日内因子把平均 RankIC 从 0.0318 提高到 0.0362，净超额反而从 8.45\% 降至 3.36\%。随后用条件残差树与一维卷积网络预测三日收益，排序优势仍难转化为稳定的组合收益。研究由此转向相对基准的风险控制、分时收益和成交成本。早期集中持仓实验与下文账户的交易规则不同，本文仅用它解释研究动机。
+
+\nextpage
+\section{数据、信息集与预测目标}
+\subsection{历史成分、交易日与被动权重}
+数据覆盖 2022 年 1 月 4 日至 2026 年 11 月 27 日的 1,187 个交易日。按历史沪深 300 成分记录还原每天的 300 只股票，期间共涉及 422 只证券。日频价格、复权因子取自本地 Qlib 快照，五分钟行情以 BaoStock 为主，2026 年缺口由一分钟数据重采样和其他历史行情补充。行业使用不晚于信息日的季度快照。每个决策日以此前收盘已知的成分和持仓为起点。
+
+在 356,100 个成分股日中，355,734 个有完整的 48 根五分钟线，352 个标记为停牌，其余 14 个缺少状态或完整行情。去掉无法顺延到下个决策日的最后 300 行，模型面板共 355,434 行。行情完整性不等同于价格一致性。分钟末价与历史日线收盘价的绝对差异在 5,891 个股票日超过 10 个基点。本文保留原样本，使用盘中成交额和成交量计算成交价，使用日频价格进行收盘估值。两套价格的衔接仍会影响收益归因。
+
+缺少全期官方历史权重时，本文使用易方达沪深 300 ETF（510310）已公开的 7 期中报、年报持仓，按价格变化更新，并用 78 期申购赎回清单补充新调入成分。报告公告日和清单日须早于权重可用日。被动账户以相同的整手、现金和成交规则跟踪估算权重。下文的超额均以此为基准，与官方沪深 300 全收益指数存在口径差异。
+
+\subsection{观察与交易时序}
+前一日收盘后确定基准权重、库存、风险模型和流动性统计。开盘后只使用截至 09:35 和 09:40 的两根完整五分钟线，空出一根线用于生成订单。若某股票在前收已调出，原有持仓的退出指令事先锁定，开盘处理，不使用当天新信号。
+
+\figstart
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small\sans}]
+  \draw[rulegray,thick,-{Latex[length=2.4mm]}](0,.05)--(15.45,.05);
+  \foreach \x/\label in {.75/前一日收盘,3.15/09:30,6.25/09:40,8.43/09:45,10.70/09:50,14.65/10:15}{
+    \fill[ink](\x,.05)circle(1.55pt);
+    \node[above,text=ink] at (\x,.16){\label};
+  }
+  \draw[sea,line width=2.1pt] (3.2,.05)--(6.2,.05);
+  \draw[muted,dashed] (6.3,.05)--(8.38,.05);
+  \draw[rust,line width=2.1pt] (8.48,.05)--(10.65,.05);
+  \draw[sea,line width=2.1pt] (10.75,.05)--(14.60,.05);
+  \node[below,text=muted] at (1.24,-.10){锁定成分与库存};
+  \node[below,text=sea] at (4.70,-.10){两根五分钟线};
+  \node[below,text=muted] at (7.34,-.10){决策间隔};
+  \node[below,text=rust] at (9.56,-.10){卖出};
+  \node[below,text=sea] at (12.68,-.10){买入};
+\end{tikzpicture}
+\figend{早盘观察与下单的时间顺序}{fig:clock}{横轴按事件顺序示意。原早盘对照在 09:30 至 09:35 卖出、09:35 至 10:00 买入。新的普通订单最早在 09:45 之后进入成交窗口。}
+
+2024 年 1 月 3 日起的 702 个交易日共有 210,600 个成分股日，其中 210,289 个有前收分数，210,139 个也具备有效的早盘观测。其余 150 个已评分股票日沿用原信号。对前收分数缺失且仍可纳入优化的股票，目标主动权重设为零。未来能否成交只影响标签计算与实际回放，不用来删除当日待评分股票。
+
+\subsection{以实际交易窗口定义持有期}
+令 $B_{i,d}$ 为股票 $i$ 在买入窗口的复权成交量加权均价，$S_{i,d+h}$ 为第 $h$ 个后续交易日卖出窗口的同口径均价。原始收益标签为
+\begin{equation}
+ R^{(h)}_{i,d}=\frac{S_{i,d+h}}{B_{i,d}}-1,\qquad h\in\{1,5,10\}.
+\end{equation}
+窗口价格由各段成交额之和除以成交量之和，再以当日因子复权。标签未扣交易费，亦未纳入限价或可成交数量。五日指预测跨度，组合仍逐日决定是否调仓。
+
+\nextpage
+\section{从隔夜预测到早盘增量信号}
+\subsection{固定的隔夜基线}
+原组合先合成多期限日频预测和分钟低波信号，再叠加日内与隔夜拆分模型相对旧对照模型的预测差，按跨度三日指数平滑。在此基础上加入隔夜专用模型。以 $d-1$ 收盘为信息时点，三夜目标为 $\sum_{j=0}^{2}(O_{i,d+j+1}-C_{i,d+j})/O_{i,d}$，其中 $O$ 和 $C$ 为复权开、收盘价。信号形成后到首次买入前的跳空不在目标内。
+
+隔夜模型将三夜和单夜的截面标准分按 75\% 和 25\% 合成。对行业、风格、日频与已有模型分数回归后，保留残差。用最近至多 240 个标签已到期的日期做岭校准，惩罚系数为 0.5。校准值限制在正负 10 个基点以内，按跨度五日平滑后叠加到原有信号。将这一整套前收分数记作 $b_{i,d}$。
+
+\subsection{早盘变量与训练目标}
+前收信息由 Alpha158、48 个分钟及滚动变量、6 个风格变量和 39 个隔夜相关特征组成，共 251 列。新增 27 列涵盖开盘跳空、前后五分钟收益、价格区间、量价加权均价偏离、异常成交额和反转交互项。以异常成交额为例，将头十分钟成交额除以此前 20 个交易日相同窗口的均值后取对数，至少要求 10 次有效历史观测。模型输入逐日在截面内作分位编码，缺失单独保留。
+
+对每个期限，在至少有 120 只有效股票的截面内将原始收益按 1\% 和 99\% 分位缩尾，再对行业虚拟变量和六项风格回归。风格项包括五日平均分钟波动、20 日及 60 日波动、20 日动量、20 日平均成交额的对数变换和 60 日市场贝塔。令 $e_i$ 为当日残差，$n$ 为有效股票数，$\sigma_e$ 为残差截面标准差。训练目标等权结合残差的排名与幅度，
+\begin{equation}
+ y_i=\frac12\sqrt{12}\left(\frac{\rank(e_i)-0.5}{n}-0.5\right)
+       +\frac12\,\clip\!\left(\frac{e_i}{\max(\sigma_e,10^{-8})},-3,3\right).
+\end{equation}
+
+\tabstart{逐年扩窗训练的股票日数与标签截止日}{tab:train}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+预测年 & 一日训练 & 五日训练 & 十日训练 & 五日标签最晚到期日 & 当年评分行数\\\midrule
+\tabrows{tables/trains.tex}
+\pend
+\tabend{两种五日模型的样本、训练参数和随机种子相同。2023 年用于预热。2024 年评分行包含 1 月 2 日，组合从 1 月 3 日开始，因而年度评分行数之和与组合评价股票日数不同。}
+
+\subsection{预测合成与平滑}
+按年训练 LightGBM 回归树\citep{ke}，只使用卖出窗口已在上年末前结束的标签。每个规格训练 180 轮，学习率 0.045，最大深度 5，最多 15 个叶节点，每叶至少 220 个样本。取种子 42 和 102 的预测均值。
+
+将各期限预测标准化并截断到正负三个标准差，主方案按 20\%、40\%、40\% 合成一日、五日、十日分数。五日方案只取对应期限。把合成分数对行业、六项风格和 $b_{i,d}$ 做截面投影，残差重新标准化并截断到正负两个标准差，记为 $u_{i,d}$。最终输入为
+\begin{equation}
+ \alpha_{i,d}= b_{i,d}+0.0008\,\ee_{5}(u_{i,d}).
+\end{equation}
+平滑跨度为五日。2023 年预热期仅控制行业与风格。缺早盘数据时只用原信号。
+
+\nextpage
+\section{组合构建与模拟成交}
+\subsection{以主动权重衡量风险}
+设前收时的组合权重为 $w^-$，基准权重为 $w^B$，目标权重为 $w$，主动权重为 $x=w-w^B$。分别用 $q_i^+=(w_i-w_i^-)_{+}$、$q_i^-=(w_i^--w_i)_{+}$ 表示按账户净值计算的计划买卖量。由截至前收的 60 个交易日估计风险，载荷矩阵 $F$ 包含市场贝塔、标准化的成交额对数、动量、波动率和行业指示变量。三个风格指标使用过去 20 日的数据。
+
+令 $M^\top M$ 为年化因子协方差估计，$v_i$ 为个股年化残差方差。特质波动率下限设为 12\%，若过去 60 日内非零收益不足 10 日则设为 25\%。在可投资成分内求解
+\begin{align}
+ \widehat{\te}^{\,2}(x)&=\|M F^\top x\|_2^2+\sum_i v_i x_i^2,\\
+ \max_{w,s}\quad&\alpha^\top x-\frac{120H}{2\times252}\,\widehat{\te}^{\,2}(x)
+ -\sum_{i,\,k\in\{+,-\}} C_i^k(q_i^k)-0.1s .\label{eq:portfolio}
+\end{align}
+目标为全额投资的多头组合，$\mathbf 1^\top w=1$，$w\geq0$，事前跟踪误差上限为 6\%。个股和行业主动权重绝对值分别不超过 0.8、1.5 个百分点。贝塔偏离不超过 0.04，三个标准化风格偏离均不超过 0.20。双边交易量之和上限为 $0.20+s$，含强制调出，$s\geq0$ 为带惩罚的松弛量。初次建仓将 0.20 放宽至 2。
+
+基准设定取 $H=3$。后续的“收紧”方案把行业偏离上限改为 1 个百分点，成交额和动量偏离上限改为 0.05。“加罚”在收紧约束后进一步将 $H$ 提至 5，跟踪误差上限不变。这里的 $H$ 只调整风险惩罚力度，与模型预测天数分别设定。
+
+\subsection{下单时的成本与成交后的扣费}
+对股票 $i$ 的买、卖方向分别估计流动性。省略下标，令 $A$ 为截至前收的最近 20 个交易日对应窗口成交额的中位数，缺失窗口按零计，$m$ 为成分股中正值 $A$ 的中位数。记 $N$ 为账户净值，$I$ 为额外单边冲击费率，$f$ 为基础费率。下单时的成本函数为
+\begin{align}
+ \ell&=\left[2+3\clip\!\left(\sqrt{m/A},\,1/3,\,3\right)\right]\times10^{-4},\\
+ C(q)&=q\,[f+\max(I,\ell)]+\frac{0.0005\,Nq^2}{0.05\max(A,10^6)} .
+\end{align}
+当 $A=0$ 或无法估计时，取 $\ell=11\bpunit$。1 bp 等于 0.01 个百分点。对每只股票，单方向成交金额 $B>0$ 时扣除 $(f+I)B+\max(5-0.0003B,0)$ 元。买入和卖出的 $f$ 分别为 5 和 10 bp，基础情景 $I=0$。规划中的流动性惩罚不再从净值重复扣除。
+
+\subsection{成交约束与持仓变化}
+初始本金为 1,000 万元。股数按前收价和目标权重确定，科创板按 200 股、其他证券按 100 股为一档。卖出只动用原有库存，买入在卖出后根据可用现金预留最不利价格下的资金，现金不足时按比例缩量。普通订单参与率上限为窗口成交量的 5\%。以 19.5\% 和 9.8\% 为不同板块的涨跌停近似阈值。调出股开盘退出缺少集合竞价量上限。账户另处理三次换股事件。未成交、整手和价格漂移都可能使收盘持仓偏离目标。
+
+\nextpage
+\section{统计推断与横截面预测结果}
+\subsection{收益指标与配对推断}
+年化净超额按日净收益差的均值乘 252 计算。事后跟踪误差为日净收益差的样本标准差乘 $\sqrt{252}$，信息比率为两者之比。策略相对净值为 $V_t=\prod_{d\leq t}(1+r^j_d)/(1+r^{P(j)}_d)$，相对回撤幅度取 $1-V_t/\max_{0\leq u\leq t}V_u$ 的最大值，$V_0=1$。年化净超额与期末累计相对收益 $V_T-1$ 使用不同的聚合方式。
+
+以同日收益差或预测指标差为 $z_t$。重叠持有期、平滑和交易成本会产生序列相关。采用 \mbox{Newey--West} 异方差与自相关一致估计（HAC）\citep{nw}。设 $T$ 为日期数，$\hat\gamma_k=T^{-1}\sum_{t=k+1}^{T}(z_t-\bar z)(z_{t-k}-\bar z)$，则
+\begin{equation}
+ \widehat{\mathrm{se}}(\bar z)=
+ \sqrt{\frac{1}{T}\left[\hat\gamma_0+
+ 2\sum_{k=1}^{10}\left(1-\frac{k}{11}\right)\hat\gamma_k\right]} .
+\end{equation}
+检验以零为原假设，采用自由度 $T-1$ 的双侧 $t$ 近似。另按连续 20 日抽取移动区块，有放回抽样 3,000 次，取配对均值的 2.5\% 和 97.5\% 分位数\citep{kunsch}。以日期为抽样单位，保留同日股票与组合之间的相关性。
+
+两项主检验以 Holm 方法\citep{holm}控制总体第一类错误率，要求校正后 $p<0.05$ 且两种 95\% 区间下界均为正。相对原早盘组合再考察年化增幅能否达到 2 个百分点。六项预测检验另作一组校正。下文的单项区间均未进行同时覆盖调整。
+
+\subsection{固定五日模型的输入对照}
+每天计算模型分数和未来原始窗口收益之间的 Spearman 秩相关，再对有效日期等权平均，记为 RankIC。两种五日模型都在具备早盘观测的股票中比较。前收模型只用前收特征，但与扩展模型共用 09:40 的可用性筛选。主方案一组则比较最终调仓分数和同窗原信号。
+
+\tabstart{不同持有期的平均 RankIC 及逐日配对检验}{tab:ic}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+比较组 & 期限（日）& 日期数 & 对照 & 扩展 & 差值 & 原始 $p$ & Holm $p$\\\midrule
+\tabrows{tables/ic.tex}
+\pend
+\tabend{前三行把同一对五日模型的分数分别与一日、五日、十日原始收益比较。后三行使用叠加前后的组合信号。三个期限分别有 208,717、207,181、205,308 个有效标签。}
+
+五日目标下，扩展模型的 RankIC 比对照低 0.00019，95\% 区间为 $[-0.00350,0.00313]$。一日收益的排序略有改善，但校正后 $p=0.057$。主方案对三个期限的排序都没有超过原信号。
+
+\subsection{与此前隔夜预测的区别}
+此前以三夜收益为目标，在 699 个预测日上固定训练设定，将输入由 212 列扩展到 251 列，RankIC 从 0.1402 升至 0.1700，差值 0.02973，95\% 区间为 $[0.02170,0.03777]$，26 项预测检验的 Holm 校正 $p=1.78\times10^{-11}$。再合成单夜分数，RankIC 为 0.1712。持有期还包含日内波动，两种目标的 RankIC 不能直接比较。
+
+\nextpage
+\section{从预测到组合收益}
+\subsection{原信号换窗与多期限合成}
+表~\ref{tab:port} 以原早盘组合为起点。将原信号移到新窗口后，年化净超额从 2.08\% 升到 2.21\%。这个变化包含交易时间和相应历史流动性估计的共同影响。在新窗口上叠加多期限分数，年化净超额再增加 0.22 个百分点，达到 2.43\%。与原早盘组合相比，主方案的相对回撤幅度降低 0.62 个百分点，年换手由 6.49 倍增至 7.64 倍。
+
+\tabstart{相同本金和费率下的组合表现，2024 年 1 月至 2026 年 11 月}{tab:port}
+\pstart
+\tabrows{tables/port.tex}
+\midrule
+\tabrows{tables/risk.tex}
+\midrule
+\tabrows{tables/rest.tex}
+\pend
+\tabend{净超额和跟踪误差为年化百分数，相对回撤与累计相对收益为百分数，年换手为年化买卖金额之和相对净值的倍数。各行均有 702 个交易日。原尾盘组合在 14:25 至 14:30 卖出、14:30 至 14:55 买入。后两组含事后风险探索和辅助对照，未按收益排序。}
+
+在相同风险约束下，去掉平滑使年换手从 7.64 倍升到 9.56 倍，净超额降到 1.98\%。若去掉隔夜基线，仅用多期限残差信号，每标准差倾斜幅度改为 15 bp，净超额为 0.86\%。后一个对照同时改变信号刻度，只用于观察新增分数单独使用时的表现。
+
+\subsection{收紧行业与风格约束的事后探索}
+主方案持仓的事后因子分解显示，成交额和动量偏离合计拖累约 0.69 个百分点，另有 38 天实际行业偏离超过 2 个百分点。研究据此在原信号换窗、多期限和早盘五日三个组合上施加更紧的行业、成交额及动量约束，再分别提高风险惩罚。所有六个组合均在观察主结果后提出。
+
+早盘五日组合收紧约束后，实际行业偏离超过 2 个百分点的天数由 39 天降至 3 天。其净超额达到 3.17\%，信息比率为 1.55，本文将其称为“五日＋收紧”。仍有 4 天个股偏离超过 1 个百分点，12 天贝塔偏离超过 0.05。加重风险惩罚后，五日组合的跟踪误差降到 1.81\%，净超额也降至 2.25\%。
+
+\subsection{约束与信号的交互}
+新窗口下，叠加五日分数使净超额增加 0.51 个百分点，收紧约束后增加 0.94 个百分点。两项增幅相差 0.43 个百分点，配对 $p=0.217$。由于缺少同样收紧约束的前收五日对照，无法把 0.94 个百分点全部归于开盘特征。
+
+\nextpage
+\section{收益差的统计证据}
+\subsection{两项主检验}
+表~\ref{tab:pairs} 前两行对应式~(\ref{eq:contrasts}) 的两项主检验。主方案相对被动的年化净超额为 2.43\%，其 HAC 区间从 $-0.78\%$ 到 $5.64\%$。相对原早盘组合的增量为 0.34 个百分点，低于 2 个百分点的经济目标。两项 Holm 校正后的 $p$ 值分别为 0.276 与 0.686。若直接用两个主动账户的净收益相减，结果为 0.35 个百分点，原始 $p=0.681$。
+
+\tabstart{组合收益的同日配对差与不确定性}{tab:pairs}
+\compactfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+比较 & 差值 & HAC $t$ & HAC 95\% 区间 & 区块 95\% 区间 & 原始 $p$\\\midrule
+\tabrows{tables/pairs.tex}
+\pend
+\tabend{差值和区间单位均为年化百分点。跨窗口比较先各自扣除相同窗口被动收益。“收紧前后”用收紧后减收紧前。“同收紧约束”用五日＋收紧减原信号换窗＋收紧。所有检验均为双侧。}
+
+\subsection{探索组合与策略选择}
+五日＋收紧相对被动的原始 $p=0.033$，但 20 日区块自助区间下界为 $-0.06$ 个百分点。相对原早盘和原尾盘的增量分别为 1.09 和 0.92 个百分点，对应的原始 $p$ 值为 0.296 和 0.383。被动对照关心主动管理是否有价值，原策略对照关心更换策略能否带来增益，二者的证据强度有明显差别。
+
+为估计挑选表现靠前的组合所带来的影响，把本轮 12 个主动组合各自相对被动和原早盘的 24 条日差序列分别去均值。各列同步抽取 20 日循环区块，每次用原样本 HAC 标准误将均值标准化，取 24 个统计量的最大绝对值。重复 10,000 次，五日＋收紧相对被动和原早盘的校正 $p$ 值分别为 0.224 和 0.881。该参照分布未覆盖更早版本的筛选过程。
+
+在 22 项风险分支比较内，五日＋收紧相对被动的 Holm 校正 $p=0.735$。合并本轮原有的 63 项收益检验，原始 $p<0.05$ 的有 3 项。按 Holm、Bonferroni 或 Benjamini--Hochberg\citep{bh} 方法校正后均为 0 项。本文新增的时点分解另列，保留原检验集合。
+
+\tabstart{五日＋收紧相对被动的区间敏感性}{tab:band}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+HAC 阶数 & 区块日数 & HAC 95\% 区间 & 区块 95\% 区间 & 原始 $p$\\\midrule
+\tabrows{tables/band.tex}
+\pend
+\tabend{单位为年化百分点。每列改变相应估计参数，点估计均为 3.17。区块长度为 10、40 日时下界为正，原设 20 日时略低于零。该敏感性检验不更换事先设定的参数。}
+
+\nextpage
+\section{相对净值与收益集中度}
+\subsection{相对被动的表现与相对旧策略的变化}
+从 1,000 万元起步，在最后一个评价日，多期限主方案资产为 1,388.64 万元，五日＋收紧为 1,417.33 万元，同窗被动为 1,298.19 万元。图~\ref{fig:net} 展示各策略相对于各自被动账户的复合表现。
+
+\figstart
+\includegraphics[width=.945\linewidth]{figures/net.pdf}
+\figend{累计相对收益及其从历史高点的回撤}{fig:net}{上图为主动账户与各自同窗被动账户的净值比减一。下图为净值比相对先前最高值的变化，初始高点取 1。虚线竖线标明年度分界。}
+
+\tabstart{按交易日所在年份计算的年化净超额}{tab:annual}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+组合 & 2024 年 & 2025 年 & 2026 年 & 全期\\\midrule
+\tabrows{tables/annual.tex}
+\pend
+\tabend{各年分别覆盖 241、243 和 218 个交易日，2026 年截至 11 月 27 日。上五行单位为百分数，末行为百分点。全期按各年交易日数加权，分年数字均经年化。}
+
+\subsection{剔除年份与极端交易日}
+五日＋收紧在 35 个自然月中有 24 个月的日净超额之和为正。逐年剔除后，它相对被动仍有 3.00\% 至 3.34\% 的年化净超额。删去其相对被动表现最好的五天，年化净超额降至 2.44\%。这些计算保留原持仓路径，只改变统计日集合。
+
+对旧策略的优势更集中。2025 年原早盘组合落后被动 0.96\%，五日＋收紧领先 2.85\%，两者差距为 3.81 个百分点。剔除 2025 年后，五日＋收紧相对原早盘落后 0.35 个百分点。若只去掉二者差距最大的五个正收益日，优势由 1.09 缩小到 0.37 个百分点。
+
+\nextpage
+\section{收益归因与成交参照价}
+\subsection{账户收益的逐日分解}
+把前一日净值归一为 1。用 $o$、$g$ 分别表示开盘价和收盘价相对前收估值的复权比率，$u$ 表示成交后持股按前收估值折算的仓位，$B^+$、$B^-$ 为实际模拟买卖金额占前一日净值的比例，$J$ 为换股调整，$K$ 为费用。每日净收益满足
+\begin{equation}
+ r_d=\underbrace{(w^-)^\top(o-\mathbf1)}_{\text{隔夜持仓}}
+ +\underbrace{u^\top(g-o)}_{\text{日内持仓}}
+ +\underbrace{(u-w^-)^\top o-(B^+-B^-)}_{\text{成交时点}}
+ +J-K .\label{eq:reconcile}
+\end{equation}
+前两项将旧持仓计至开盘，再把新持仓从开盘计至收盘。成交时点项校正实际成交价与开盘价的差别。逐项扣除被动账户对应值，取日均值乘 252，得到表~\ref{tab:attrib}。
+
+\tabstart{各组合相对同窗被动的收益分解与两组差值}{tab:attrib}
+\compactfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+组合或差值 & 隔夜持仓 & 日内持仓 & 成交时点 & 公司行为 & 费用影响 & 净超额\\\midrule
+\tabrows{tables/attrib.tex}
+\pend
+\tabend{单位为年化百分点。费用按负贡献列示，正差值表示相对节省。各项采用同一分母，未取整数据满足逐日加总恒等式。末两行只比较给定的两条账户路径。}
+
+\figstart
+\includegraphics[width=.96\linewidth]{figures/components.pdf}
+\figend{更换五日模型输入与更换整套组合的贡献差异}{fig:attrib}{横轴为年化百分点，正数表示该项对差额贡献为正。圆点只改变模型输入，方点同时包含交易窗口、信号和风险约束的变化。}
+
+\subsection{两种比较的经济含义}
+把前收五日换成早盘五日，隔夜和日内持仓合计少贡献 0.071 个百分点，成交时点项却高出 0.502 个百分点。两组组合使用同一成交窗口，时点项的变化来自交易标的和金额的差异。
+
+从原早盘组合转为五日＋收紧后，主要改善来自日内持仓损失缩小 2.047 个百分点，成交时点项改善 0.678 个百分点。这两项抵消了隔夜贡献减少 1.526 个百分点和费用增加 0.113 个百分点。
+
+\nextpage
+\subsection{把成交参照价移到信号形成时刻}
+以开盘价衡量一笔 09:40 之后才决定的订单，会把下单前已经发生的价格变化计入成交时点项。若模型倾向于少买开盘后上涨的股票，即使从决策到成交期间价格完全不动，按开盘价计算的买入损失也会减少。为检验这一解释，本文在原实验结束后追加参照价分解。
+
+保留两种五日模型各自的交易指令、模拟成交和净值。令 $\Delta u=u-w^-$，$m_\tau$ 为时刻 $\tau$ 的五分钟线末价按与 $o$ 相同的方式换算后的比率，$\tau$ 分别取 09:40、09:45。把式~(\ref{eq:reconcile}) 中的成交时点项拆成
+\begin{equation}
+ T(o)=\underbrace{\Delta u^\top(o-m_\tau)}_{\text{开盘至参照时刻的重估}}
+       +\underbrace{\Delta u^\top m_\tau-(B^+-B^-)}_{\text{参照时刻至成交的差额}} .
+ \label{eq:decision}
+\end{equation}
+第一项以最终成交的方向与数量，对已发生的价格变化重新计量。第二项更接近决策之后的价格差，但仍受成交选择和窗口均价假设影响。变更参照价只是在两项间重新分配金额，式~(\ref{eq:reconcile}) 的净收益保持不变。
+
+\tabstart{决策时点分解与补充配对检验}{tab:decision}
+\compactfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+差额构成 & 年化差值 & HAC 95\% 区间 & 区块 95\% 区间 & 原始 $p$ & Holm $p$\\\midrule
+\tabrows{tables/decision.tex}
+\pend
+\tabend{单位为年化百分点。前七行均为早盘五日减前收五日。两种参照时刻各自的两项均加总为第一行。末行是第七节的交互项。对表内八项事后诊断整体作 Holm 校正，不改变第八节主检验和候选筛选的判断。}
+
+按未取整数值计算，开盘至 09:40 的重估项占成交时点差额的 89.6\%。改用决策价之后，剩余差额为 0.052 个百分点，95\% 区间为 $[-0.062,0.166]$。把参照价推至普通卖单进入窗口前的 09:45，剩余差额进一步缩小到 0.006 个百分点。分年看，09:40 至成交的差额依次为 0.143、0.068 和 $-0.066$ 个百分点，方向并不稳定。
+
+\subsection{成交重放与缺失参照价}
+在原账户代码中逐日记录成交前后的持仓变化，分别复算两条 702 日路径。每日净收益、费用、买卖额、现金和原归因项均与存档相符。早盘五日与前收五日各有 14,028、14,046 个发生普通成交的股票日。事前锁定的调出股交易沿用开盘价。
+
+合计 5 个成交股票日缺少有效的 09:40 参照价，另有 1 个缺少 09:45 参照价，均沿用开盘价。剔除相应的 3 个和 1 个交易日后，两个剩余差额分别为 0.053 和 0.004 个百分点。样本内可辨认的差别主要反映订单方向和金额与先前价格变化的关系。该结果无法证明更好的下单执行，也不能从组合净收益中直接扣去 0.450 个百分点。
+
+\nextpage
+\section{交易摩擦、外推限制与结论}
+\subsection{费率、资金规模和现金暴露}
+比较五日＋收紧与使用同一约束的原信号换窗组合。两者的差额随费用上升而缩小。买卖各增加 10 bp 时，五日＋收紧的年换手从 7.81 倍降至 4.40 倍，相对被动仍有 2.37\% 的年化净超额，但相对同约束原信号只多 0.01 个百分点。此时改用早盘五日模型的经济收益已接近零。
+
+\tabstart{五日＋收紧与同约束原信号的成交压力测试}{tab:stress}
+\compactfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+情景 & 五日＋收紧 & 原信号＋收紧 & 差值 & 差值 $p$ & 年换手 & 对被动 $p$\\\midrule
+\tabrows{tables/stress.tex}
+\pend
+\tabend{前两列数值为年化净超额百分数，差值为百分点。年换手为五日＋收紧的双边换手倍数。末列检验五日＋收紧相对同窗被动的收益。所列 $p$ 值均未经校正。增加费率会改变计划和扣费，延迟情景仅将普通成交窗口后移，不改变下单时可用的流动性估计。}
+
+本金扩大至 1 亿元后，五日＋收紧相对同约束原信号的优势降到 0.36 个百分点。两个账户均推迟十分钟成交后，差额为 0.74 个百分点。上述单点情景无法推算容量上限。若实际下单改变了未来的可成交价格和交易量，历史窗口均价会低估大额订单的成本。
+
+五日＋收紧的平均现金比例为 0.53\%，同窗被动为 2.35\%。将前一日被动与主动的现金比例差乘当日沪深 300 价格指数收益，从净超额中扣除，得到 2.86\%，原始 $p=0.061$。这项近似调整衡量持股比例差异的影响，未考虑现金再投资后应有的成分和成交成本。
+
+\subsection{数据与识别边界}
+第一，分钟历史带有事后回补，部分上游清洗用到全日完整性。截断样本与扰动未来行情的检查能验证现有计算的先后顺序，无法证明每条原始记录在当时已按时到达。开盘跳空采用未复权前收，除权日可能出现异常。第二，历史权重来自 ETF 披露与申赎清单，且无法利用逐笔订单校准排队、竞价与冲击。第三，历史评价期已用于多轮模型设计。扩窗预测限制了单次拟合可见的未来信息，研究者筛选策略的偏差仍然存在。
+
+\subsection{结论与独立验证}
+在相同训练条件下，39 个隔夜特征改善了三夜收益排序。新增 27 个开盘变量后，五日排序未见稳定改善。组合层面，预设方案相对原早盘提高 0.34 个百分点，探索组合提高 1.09 个百分点，均未通过收益显著性检验。决策价分解还显示，大部分开盘参照价差在做出决策前已形成。因此，可执行增益要由后续订单路径与费后持仓收益共同验证。
+
+研究在 2026 年 12 月 12 日固定了后续验证规则。自冻结后首个交易日起连续记录 252 个交易日，为五日＋收紧和原早盘组合各配一个同窗被动账户，四个账户分别从 1,000 万元起步。仅按既定年度节奏更新模型，完整窗口结束时统一检验候选相对被动的收益及相对原早盘的增量，同时报告 2 个百分点的经济目标。本文尚无这段新样本的收益或实盘成交记录。
+\nextpage
+\begingroup
+\fontsize{9.4bp}{12.25bp}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.6pt}
+\setlength{\parsep}{0pt}
+\bibitem{lou} Lou D, Polk C, Skouras S. \href{https://doi.org/10.1016/j.jfineco.2019.03.011}{A tug of war: Overnight versus intraday expected returns}. \textit{Journal of Financial Economics}, 2019, 134(1), 192--213.
+\bibitem{qiao} Qiao K, Dam L. \href{https://doi.org/10.1016/j.finmar.2020.100534}{The overnight return puzzle and the “T+1” trading rule in Chinese stock markets}. \textit{Journal of Financial Markets}, 2020, 50, 100534.
+\bibitem{qiu} Qiu J, Huang W, Jiang Y. \href{https://doi.org/10.1016/j.ribaf.2025.102776}{Day-night anomaly returns in China: The role of institutions}. \textit{Research in International Business and Finance}, 2025, 75, 102776.
+\bibitem{chu} Chu X, Gu Z, Zhou H. \href{https://doi.org/10.1016/j.frl.2019.04.002}{Intraday momentum and reversal in Chinese stock market}. \textit{Finance Research Letters}, 2019, 30, 83--88.
+\bibitem{gu} Gu S, Kelly B, Xiu D. \href{https://doi.org/10.1093/rfs/hhaa009}{Empirical asset pricing via machine learning}. \textit{Review of Financial Studies}, 2020, 33(5), 2223--2273.
+\bibitem{novy} Novy-Marx R, Velikov M. \href{https://doi.org/10.1093/rfs/hhv063}{A taxonomy of anomalies and their trading costs}. \textit{Review of Financial Studies}, 2016, 29(1), 104--147.
+\bibitem{boyd} Boyd S, Busseti E, Diamond S, et al. \href{https://doi.org/10.1561/2400000023}{Multi-period trading via convex optimization}. \textit{Foundations and Trends in Optimization}, 2017, 3(1), 1--76.
+\bibitem{white} White H. \href{https://doi.org/10.1111/1468-0262.00152}{A reality check for data snooping}. \textit{Econometrica}, 2000, 68(5), 1097--1126.
+\bibitem{harvey} Harvey C R, Liu Y, Zhu H. \href{https://doi.org/10.1093/rfs/hhv059}{\ldots\ and the cross-section of expected returns}. \textit{Review of Financial Studies}, 2016, 29(1), 5--68.
+\bibitem{ke} Ke G, Meng Q, Finley T, et al. \href{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}{LightGBM: A highly efficient gradient boosting decision tree}. \textit{Advances in Neural Information Processing Systems}, 2017, 30, 3146--3154.
+\bibitem{nw} Newey W K, West K D. \href{https://doi.org/10.2307/1913610}{A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix}. \textit{Econometrica}, 1987, 55(3), 703--708.
+\bibitem{kunsch} Künsch H R. \href{https://doi.org/10.1214/aos/1176347265}{The jackknife and the bootstrap for general stationary observations}. \textit{Annals of Statistics}, 1989, 17(3), 1217--1241.
+\bibitem{holm} Holm S. \href{https://www.jstor.org/stable/4615733}{A simple sequentially rejective multiple test procedure}. \textit{Scandinavian Journal of Statistics}, 1979, 6(2), 65--70.
+\bibitem{bh} Benjamini Y, Hochberg Y. \href{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}{Controlling the false discovery rate: A practical and powerful approach to multiple testing}. \textit{Journal of the Royal Statistical Society, Series B}, 1995, 57(1), 289--300.
+\end{thebibliography}
+\endgroup
+\par\vspace{9pt}
+\noindent{\color{rulegray}\rule{\linewidth}{.55pt}}\par
+\begingroup
+\begin{center}
+{\sffamily\bfseries\color{ink}\fontsize{13.4bp}{16.5bp}\selectfont Opening Price and Volume Signals in CSI 300 Index Enhancement\par}
+\vspace{3pt}
+{\fontsize{10.8bp}{14bp}\selectfont Xingyu Guo\quad \textit{Fudan University}\par}
+\end{center}
+\fontsize{10.2bp}{13.3bp}\selectfont
+\noindent\textbf{Abstract}\quad
+I test whether the first ten minutes of trading improve stock selection beyond an existing overnight signal. The prespecified portfolio earned 2.43\% annualized net excess return against a passive proxy trading in the same windows over 702 sessions from January 2024 to November 2026. Its 0.34 percentage point gain over the earlier strategy was statistically inconclusive. In a matched comparison of five-day models, opening features left mean rank correlation virtually unchanged but raised annualized net excess return by 0.44 percentage points. Of the 0.50 percentage point difference in the execution component measured against the open, 0.45 reflected price moves already observed by the 09:40 decision. With the decision price as the reference, the remaining difference was 0.05 percentage points. An exploratory portfolio with tighter risk limits earned 3.17\% annualized net excess return. Its selection-adjusted $p$-value was 0.224. \par
+\vspace{3pt}\noindent\textbf{Keywords}\quad Index enhancement, intraday signals, overnight returns, transaction costs, multiple testing
+\endgroup
+\end{document}

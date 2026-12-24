@@ -1,0 +1,713 @@
+{
+  "scope": {
+    "bt_start": "2026-01-06",
+    "bt_end": "2026-11-27",
+    "eval_ic_end": "2026-11-23",
+    "winner": "Res_Cond_3D_g0.75",
+    "n_total_dev_trials": 23
+  },
+  "verdict": "NO_GO",
+  "results_2026": {
+    "A3_Daily3D": {
+      "name": "A3_Daily3D",
+      "ic": {
+        "days": 214,
+        "mean": 0.04515625637434803,
+        "std": 0.13926625461884595,
+        "icir": 0.32424406399048333,
+        "pos_rate": 0.6214953271028038
+      },
+      "decile": {
+        "days": 214,
+        "d1_excess_bps": -15.310193319186986,
+        "d10_excess_bps": 16.958117668873797,
+        "d10_minus_d1_bps": 32.26831098806078
+      },
+      "backtest": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.33571912423186867,
+        "ann_excess_w_cost_comp": 0.2537983094565541,
+        "ann_excess_wo_cost_arith": 0.2992420294416003,
+        "ann_excess_w_cost_arith": 0.23588444068184725,
+        "ir_wo_cost": 2.1523764317155907,
+        "ir_w_cost": 1.6969242776248803,
+        "tracking_error": 0.1390070516358017,
+        "max_dd_excess_w_cost": -0.11076741667173307,
+        "ann_turnover": 84.83878366090275,
+        "total_cost_drag": 0.054557923654231816
+      },
+      "holding_audit": {
+        "out_of_universe_tradable_holding_days": 0,
+        "out_of_universe_untradable_holding_days": 0,
+        "closed_spells_count": 1080,
+        "mean_holding_days": 5.82962962962963,
+        "median_holding_days": 4.0,
+        "top30_overlap_rate": 0.6485419327373351
+      },
+      "monthly_net_excess": {
+        "2026-01": 0.012281,
+        "2026-02": 0.055121,
+        "2026-03": 0.072837,
+        "2026-04": -0.015174,
+        "2026-05": -0.014911,
+        "2026-06": -0.040114,
+        "2026-07": -0.022573,
+        "2026-08": 0.074093,
+        "2026-09": 0.022516,
+        "2026-10": -0.013216,
+        "2026-11": 0.074916
+      }
+    },
+    "A1_Daily1D": {
+      "name": "A1_Daily1D",
+      "ic": {
+        "days": 214,
+        "mean": 0.0496931103551866,
+        "std": 0.16808302081857518,
+        "icir": 0.2956462235934239,
+        "pos_rate": 0.5887850467289719
+      },
+      "decile": {
+        "days": 214,
+        "d1_excess_bps": -23.074062788597892,
+        "d10_excess_bps": 16.7513604665471,
+        "d10_minus_d1_bps": 39.82542325514499
+      },
+      "backtest": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.41583097829372373,
+        "ann_excess_w_cost_comp": 0.32978565157542583,
+        "ann_excess_wo_cost_arith": 0.35633524161126756,
+        "ann_excess_w_cost_arith": 0.2935592947830845,
+        "ir_wo_cost": 2.742154071504052,
+        "ir_w_cost": 2.2591197203766544,
+        "tracking_error": 0.12994410704986475,
+        "max_dd_excess_w_cost": -0.10022594065799662,
+        "ann_turnover": 84.06329944668909,
+        "total_cost_drag": 0.054057065324268794
+      },
+      "holding_audit": {
+        "out_of_universe_tradable_holding_days": 0,
+        "out_of_universe_untradable_holding_days": 0,
+        "closed_spells_count": 1078,
+        "mean_holding_days": 5.896103896103896,
+        "median_holding_days": 4.0,
+        "top30_overlap_rate": 0.5082432494070425
+      },
+      "vs_A3": {
+        "ic_diff_hac10": {
+          "n": 214,
+          "mean": 0.004536853980838578,
+          "hac_se": 0.007795067369482249,
+          "t_stat": 0.5820160065069352,
+          "p_value": 0.5611714060126956,
+          "ci95_low": -0.010828501302653473,
+          "ci95_high": 0.019902209264330627
+        },
+        "ic_diff_win_rate": 0.48598130841121495,
+        "decile_diff": {
+          "days": 214,
+          "d10_diff_bps": {
+            "n": 214,
+            "mean": -0.2067572023266944,
+            "hac_se": 10.942043402681444,
+            "t_stat": -0.018895666441610597,
+            "p_value": 0.9849420248054863,
+            "ci95_low": -21.775317990885704,
+            "ci95_high": 21.361803586232313
+          },
+          "d1_diff_bps": {
+            "n": 214,
+            "mean": -7.763869469410905,
+            "hac_se": 8.78237423202993,
+            "t_stat": -0.8840285399243787,
+            "p_value": 0.3776775568073386,
+            "ci95_low": -25.075368384228955,
+            "ci95_high": 9.547629445407143
+          },
+          "spread_diff_bps": {
+            "n": 214,
+            "mean": 7.557112267084211,
+            "hac_se": 16.476613675581916,
+            "t_stat": 0.4586568827722005,
+            "p_value": 0.6469482296547499,
+            "ci95_low": -24.92099356498579,
+            "ci95_high": 40.03521809915421
+          },
+          "d10_share_of_spread_diff": -0.027359286857130193,
+          "d1_share_of_spread_diff": 1.0273592868571302
+        },
+        "net_excess_ann_diff_hac10": {
+          "n": 217,
+          "mean": 0.057674854101237225,
+          "hac_se": 0.11043537638177824,
+          "t_stat": 0.5222498079044311,
+          "p_value": 0.6020315927597146,
+          "ci95_low": -0.15999409792087388,
+          "ci95_high": 0.2753438061233483
+        },
+        "net_excess_ann_diff_boot20": {
+          "n": 217,
+          "block_len": 20,
+          "n_boot": 3000,
+          "ci95_low": -0.10528337796292103,
+          "ci95_high": 0.3010584405951034,
+          "p_le_zero": 0.21166666666666667
+        },
+        "paired_te_ann": 0.10570769713180425
+      },
+      "monthly_net_excess": {
+        "2026-01": 0.009802,
+        "2026-02": 0.054268,
+        "2026-03": 0.07827,
+        "2026-04": -0.038266,
+        "2026-05": -0.028716,
+        "2026-06": -0.029275,
+        "2026-07": 0.011159,
+        "2026-08": 0.04051,
+        "2026-09": 0.042091,
+        "2026-10": 0.073097,
+        "2026-11": 0.04368
+      }
+    },
+    "Joint_3D": {
+      "name": "Joint_3D",
+      "ic": {
+        "days": 214,
+        "mean": 0.04516647167927681,
+        "std": 0.1339234768972289,
+        "icir": 0.33725581746908323,
+        "pos_rate": 0.6308411214953271
+      },
+      "decile": {
+        "days": 214,
+        "d1_excess_bps": -28.473702309043887,
+        "d10_excess_bps": 23.419614643694086,
+        "d10_minus_d1_bps": 51.89331695273797
+      },
+      "backtest": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.20656707531218532,
+        "ann_excess_w_cost_comp": 0.1327238343259416,
+        "ann_excess_wo_cost_arith": 0.20081602625579517,
+        "ann_excess_w_cost_arith": 0.1376228167126098,
+        "ir_wo_cost": 1.2437877578371854,
+        "ir_w_cost": 0.8525017314229428,
+        "tracking_error": 0.16143406123398527,
+        "max_dd_excess_w_cost": -0.12283289887368831,
+        "ann_turnover": 84.62031208471087,
+        "total_cost_drag": 0.05441637488440966
+      },
+      "holding_audit": {
+        "out_of_universe_tradable_holding_days": 0,
+        "out_of_universe_untradable_holding_days": 0,
+        "closed_spells_count": 1079,
+        "mean_holding_days": 5.806302131603337,
+        "median_holding_days": 4.0,
+        "top30_overlap_rate": 0.6209017515051998
+      },
+      "vs_A3": {
+        "ic_diff_hac10": {
+          "n": 214,
+          "mean": 1.0215304928781677e-05,
+          "hac_se": 0.004875787478909435,
+          "t_stat": 0.002095108733300765,
+          "p_value": 0.9983303071938476,
+          "ci95_low": -0.009600760886701178,
+          "ci95_high": 0.00962119149655874
+        },
+        "ic_diff_win_rate": 0.5514018691588785,
+        "decile_diff": {
+          "days": 214,
+          "d10_diff_bps": {
+            "n": 214,
+            "mean": 6.461496974820289,
+            "hac_se": 6.186122313270397,
+            "t_stat": 1.0445149073368887,
+            "p_value": 0.2974311856782188,
+            "ci95_low": -5.732363920169096,
+            "ci95_high": 18.655357869809674
+          },
+          "d1_diff_bps": {
+            "n": 214,
+            "mean": -13.1635089898569,
+            "hac_se": 5.731760426947492,
+            "t_stat": -2.2965909265798228,
+            "p_value": 0.02261425050699045,
+            "ci95_low": -24.461748143594704,
+            "ci95_high": -1.8652698361190971
+          },
+          "spread_diff_bps": {
+            "n": 214,
+            "mean": 19.62500596467719,
+            "hac_se": 10.17196478050239,
+            "t_stat": 1.929323035240387,
+            "p_value": 0.055019419501953125,
+            "ci95_low": -0.42560365487362617,
+            "ci95_high": 39.675615584228005
+          },
+          "d10_share_of_spread_diff": 0.3292481534247816,
+          "d1_share_of_spread_diff": 0.6707518465752185
+        },
+        "net_excess_ann_diff_hac10": {
+          "n": 217,
+          "mean": -0.09826162396923743,
+          "hac_se": 0.08277944933114403,
+          "t_stat": -1.1870292054753806,
+          "p_value": 0.23651993172926492,
+          "ci95_low": -0.2614205371293379,
+          "ci95_high": 0.06489728919086304
+        },
+        "net_excess_ann_diff_boot20": {
+          "n": 217,
+          "block_len": 20,
+          "n_boot": 3000,
+          "ci95_low": -0.2245849438105318,
+          "ci95_high": 0.0984320769900937,
+          "p_le_zero": 0.7883333333333333
+        },
+        "paired_te_ann": 0.0743003324454196
+      },
+      "monthly_net_excess": {
+        "2026-01": -0.011203,
+        "2026-02": 0.045188,
+        "2026-03": 0.064273,
+        "2026-04": -0.028405,
+        "2026-05": -0.026246,
+        "2026-06": -0.0467,
+        "2026-07": -0.005332,
+        "2026-08": 0.090519,
+        "2026-09": 0.044777,
+        "2026-10": -0.049857,
+        "2026-11": 0.042231
+      }
+    },
+    "Res_Cond_3D_g0.75": {
+      "name": "Res_Cond_3D_g0.75",
+      "ic": {
+        "days": 214,
+        "mean": 0.030760944008673987,
+        "std": 0.14441919404981074,
+        "icir": 0.21299761580212404,
+        "pos_rate": 0.5934579439252337
+      },
+      "decile": {
+        "days": 214,
+        "d1_excess_bps": -17.93807691777839,
+        "d10_excess_bps": 6.347480382039168,
+        "d10_minus_d1_bps": 24.285557299817555
+      },
+      "backtest": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.0974530758827934,
+        "ann_excess_w_cost_comp": 0.030522181707515417,
+        "ann_excess_wo_cost_arith": 0.10583153926873168,
+        "ann_excess_w_cost_arith": 0.04288914129862817,
+        "ir_wo_cost": 0.6594085226492435,
+        "ir_w_cost": 0.26727017197282804,
+        "tracking_error": 0.16047111049484597,
+        "max_dd_excess_w_cost": -0.17769202860734923,
+        "ann_turnover": 84.28611328455179,
+        "total_cost_drag": 0.054200398252033544
+      },
+      "holding_audit": {
+        "out_of_universe_tradable_holding_days": 0,
+        "out_of_universe_untradable_holding_days": 0,
+        "closed_spells_count": 1076,
+        "mean_holding_days": 5.7741635687732344,
+        "median_holding_days": 4.0,
+        "top30_overlap_rate": 0.41002022137079613
+      },
+      "vs_A3": {
+        "ic_diff_hac10": {
+          "n": 214,
+          "mean": -0.014395312365674037,
+          "hac_se": 0.010445689191338705,
+          "t_stat": -1.3781103479136885,
+          "p_value": 0.1696151686788144,
+          "ci95_low": -0.034985477658435654,
+          "ci95_high": 0.0061948529270875775
+        },
+        "ic_diff_win_rate": 0.4205607476635514,
+        "decile_diff": {
+          "days": 214,
+          "d10_diff_bps": {
+            "n": 214,
+            "mean": -10.610637286834628,
+            "hac_se": 8.756390944624261,
+            "t_stat": -1.2117592001015816,
+            "p_value": 0.2269471060678654,
+            "ci95_low": -27.870918883892955,
+            "ci95_high": 6.6496443102236995
+          },
+          "d1_diff_bps": {
+            "n": 214,
+            "mean": -2.627883598591401,
+            "hac_se": 10.345223859235036,
+            "t_stat": -0.2540190173115999,
+            "p_value": 0.7997259091943408,
+            "ci95_low": -23.02001525696899,
+            "ci95_high": 17.764248059786183
+          },
+          "spread_diff_bps": {
+            "n": 214,
+            "mean": -7.982753688243227,
+            "hac_se": 13.866628853445137,
+            "t_stat": -0.5756809223504908,
+            "p_value": 0.5654385718656929,
+            "ci95_low": -35.31615169730475,
+            "ci95_high": 19.350644320818297
+          },
+          "d10_share_of_spread_diff": 1.3291951250433385,
+          "d1_share_of_spread_diff": -0.3291951250433386
+        },
+        "net_excess_ann_diff_hac10": {
+          "n": 217,
+          "mean": -0.19299529938321902,
+          "hac_se": 0.11882846128415923,
+          "t_stat": -1.6241504543402416,
+          "p_value": 0.10580206016246746,
+          "ci95_low": -0.427207084461091,
+          "ci95_high": 0.04121648569465294
+        },
+        "net_excess_ann_diff_boot20": {
+          "n": 217,
+          "block_len": 20,
+          "n_boot": 3000,
+          "ci95_low": -0.3866263059428272,
+          "ci95_high": 0.06393042724573181,
+          "p_le_zero": 0.9223333333333333
+        },
+        "paired_te_ann": 0.0981431162395794
+      },
+      "monthly_net_excess": {
+        "2026-01": 0.015088,
+        "2026-02": 0.006557,
+        "2026-03": 0.054971,
+        "2026-04": -0.06031,
+        "2026-05": -0.047947,
+        "2026-06": -0.07468,
+        "2026-07": 0.047512,
+        "2026-08": 0.07693,
+        "2026-09": 0.021268,
+        "2026-10": -0.016195,
+        "2026-11": 0.014677
+      }
+    },
+    "Res_CNN1D_3D_g0.75": {
+      "name": "Res_CNN1D_3D_g0.75",
+      "ic": {
+        "days": 214,
+        "mean": 0.07340572714526498,
+        "std": 0.2006114946684504,
+        "icir": 0.3659098760346821,
+        "pos_rate": 0.6448598130841121
+      },
+      "decile": {
+        "days": 214,
+        "d1_excess_bps": -23.487622849364705,
+        "d10_excess_bps": 25.18610250225691,
+        "d10_minus_d1_bps": 48.67372535162161
+      },
+      "backtest": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.3495086851092475,
+        "ann_excess_w_cost_comp": 0.26734004391938115,
+        "ann_excess_wo_cost_arith": 0.3127271892318307,
+        "ann_excess_w_cost_arith": 0.249844082619946,
+        "ir_wo_cost": 1.947766158418829,
+        "ir_w_cost": 1.5560481668911392,
+        "tracking_error": 0.1605632061629009,
+        "max_dd_excess_w_cost": -0.15512752556521192,
+        "ann_turnover": 84.20701840981626,
+        "total_cost_drag": 0.054149341804678515
+      },
+      "holding_audit": {
+        "out_of_universe_tradable_holding_days": 0,
+        "out_of_universe_untradable_holding_days": 0,
+        "closed_spells_count": 1080,
+        "mean_holding_days": 5.813888888888889,
+        "median_holding_days": 3.0,
+        "top30_overlap_rate": 0.6141709237973606
+      },
+      "vs_A3": {
+        "ic_diff_hac10": {
+          "n": 214,
+          "mean": 0.02824947077091694,
+          "hac_se": 0.013884285840376456,
+          "t_stat": 2.03463621360816,
+          "p_value": 0.04312662509438308,
+          "ci95_low": 0.0008812679468902691,
+          "ci95_high": 0.055617673594943615
+        },
+        "ic_diff_win_rate": 0.5560747663551402,
+        "decile_diff": {
+          "days": 214,
+          "d10_diff_bps": {
+            "n": 214,
+            "mean": 8.227984833383115,
+            "hac_se": 13.950217243952848,
+            "t_stat": 0.5898105161731291,
+            "p_value": 0.5559428315281161,
+            "ci95_low": -19.270179592291374,
+            "ci95_high": 35.72614925905761
+          },
+          "d1_diff_bps": {
+            "n": 214,
+            "mean": -8.177429530177719,
+            "hac_se": 5.153898337127369,
+            "t_stat": -1.5866493662223802,
+            "p_value": 0.11407547424528068,
+            "ci95_low": -18.336607801682618,
+            "ci95_high": 1.9817487413271788
+          },
+          "spread_diff_bps": {
+            "n": 214,
+            "mean": 16.405414363560833,
+            "hac_se": 16.407260833768586,
+            "t_stat": 0.9998874601783649,
+            "p_value": 0.3184995244084637,
+            "ci95_low": -15.935985651372345,
+            "ci95_high": 48.74681437849401
+          },
+          "d10_share_of_spread_diff": 0.5015408115298108,
+          "d1_share_of_spread_diff": 0.4984591884701892
+        },
+        "net_excess_ann_diff_hac10": {
+          "n": 217,
+          "mean": 0.013959641938098798,
+          "hac_se": 0.16211943767438083,
+          "t_stat": 0.08610714506755775,
+          "p_value": 0.9314610082617708,
+          "ci95_low": -0.3055789810752691,
+          "ci95_high": 0.33349826495146667
+        },
+        "net_excess_ann_diff_boot20": {
+          "n": 217,
+          "block_len": 20,
+          "n_boot": 3000,
+          "ci95_low": -0.25029829392660746,
+          "ci95_high": 0.3692442742386849,
+          "p_le_zero": 0.374
+        },
+        "paired_te_ann": 0.13816590632128087
+      },
+      "monthly_net_excess": {
+        "2026-01": -0.004438,
+        "2026-02": 0.016384,
+        "2026-03": 0.082033,
+        "2026-04": -0.069549,
+        "2026-05": -0.022696,
+        "2026-06": -0.069354,
+        "2026-07": 0.103386,
+        "2026-08": 0.030565,
+        "2026-09": 0.054603,
+        "2026-10": 0.056538,
+        "2026-11": 0.044602
+      }
+    }
+  },
+  "cost_sensitivity_2026": {
+    "A3_Daily3D": {
+      "0_0bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.33611222492193593,
+        "ann_excess_w_cost_comp": 0.33595862890166583,
+        "ann_excess_wo_cost_arith": 0.2995406090968977,
+        "ann_excess_w_cost_arith": 0.29942551007753365,
+        "ir_wo_cost": 2.1540708577587684,
+        "ir_w_cost": 2.153243940547028,
+        "tracking_error": 0.13905786726675526,
+        "max_dd_excess_w_cost": -0.09301479261384593,
+        "ann_turnover": 84.91920760938702,
+        "total_cost_drag": 9.911304445234869e-05
+      },
+      "3_8bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.3364056661658812,
+        "ann_excess_w_cost_comp": 0.2758741170102754,
+        "ann_excess_wo_cost_arith": 0.29975630582277235,
+        "ann_excess_w_cost_arith": 0.2533545065987313,
+        "ir_wo_cost": 2.15608417672683,
+        "ir_w_cost": 1.8225462431522967,
+        "tracking_error": 0.1390112912364443,
+        "max_dd_excess_w_cost": -0.10590422997932258,
+        "ann_turnover": 84.8681717795577,
+        "total_cost_drag": 0.03995710488736856
+      },
+      "5_10bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.33571912423186867,
+        "ann_excess_w_cost_comp": 0.2537983094565541,
+        "ann_excess_wo_cost_arith": 0.2992420294416003,
+        "ann_excess_w_cost_arith": 0.23588444068184725,
+        "ir_wo_cost": 2.1523764317155907,
+        "ir_w_cost": 1.6969242776248803,
+        "tracking_error": 0.1390070516358017,
+        "max_dd_excess_w_cost": -0.11076741667173307,
+        "ann_turnover": 84.83878366090275,
+        "total_cost_drag": 0.054557923654231816
+      },
+      "10_15bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.3363106484421834,
+        "ann_excess_w_cost_comp": 0.2023513467172846,
+        "ann_excess_wo_cost_arith": 0.2996832865381638,
+        "ann_excess_w_cost_arith": 0.1939498508609322,
+        "ir_wo_cost": 2.155773185757563,
+        "ir_w_cost": 1.3955087812423217,
+        "tracking_error": 0.13898146215050866,
+        "max_dd_excess_w_cost": -0.12231839450905546,
+        "ann_turnover": 84.79559888742243,
+        "total_cost_drag": 0.09104823627761602
+      },
+      "15_20bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.3357679845534969,
+        "ann_excess_w_cost_comp": 0.15207753017135417,
+        "ann_excess_wo_cost_arith": 0.29926952853193634,
+        "ann_excess_w_cost_arith": 0.15120302250994963,
+        "ir_wo_cost": 2.153596191442697,
+        "ir_w_cost": 1.0884230550870695,
+        "tracking_error": 0.13891934923948665,
+        "max_dd_excess_w_cost": -0.13373807024808881,
+        "ann_turnover": 84.75262188508317,
+        "total_cost_drag": 0.12750171351893294
+      }
+    },
+    "Joint_3D": {
+      "0_0bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.206891102739575,
+        "ann_excess_w_cost_comp": 0.2067456276534554,
+        "ann_excess_wo_cost_arith": 0.20107689566506834,
+        "ann_excess_w_cost_arith": 0.20095626024330326,
+        "ir_wo_cost": 1.2457769265029357,
+        "ir_w_cost": 1.2450298877718198,
+        "tracking_error": 0.1614067760276395,
+        "max_dd_excess_w_cost": -0.10365938304691757,
+        "ann_turnover": 84.68248860308383,
+        "total_cost_drag": 0.00010388050207545212
+      },
+      "3_8bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.2070195087944926,
+        "ann_excess_w_cost_comp": 0.15246857505049327,
+        "ann_excess_wo_cost_arith": 0.20118557906175097,
+        "ann_excess_w_cost_arith": 0.15490720366944327,
+        "ir_wo_cost": 1.2463384822118782,
+        "ir_w_cost": 0.959743718237558,
+        "tracking_error": 0.16140475913081234,
+        "max_dd_excess_w_cost": -0.11771097668583663,
+        "ann_turnover": 84.64467245187134,
+        "total_cost_drag": 0.0398508232544872
+      },
+      "5_10bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.20656707531218532,
+        "ann_excess_w_cost_comp": 0.1327238343259416,
+        "ann_excess_wo_cost_arith": 0.20081602625579517,
+        "ann_excess_w_cost_arith": 0.1376228167126098,
+        "ir_wo_cost": 1.2437877578371854,
+        "ir_w_cost": 0.8525017314229428,
+        "tracking_error": 0.16143406123398527,
+        "max_dd_excess_w_cost": -0.12283289887368831,
+        "ann_turnover": 84.62031208471087,
+        "total_cost_drag": 0.05441637488440966
+      },
+      "10_15bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.20668815937739238,
+        "ann_excess_w_cost_comp": 0.08596055379448031,
+        "ann_excess_wo_cost_arith": 0.2009163087695989,
+        "ann_excess_w_cost_arith": 0.09544509101476772,
+        "ir_wo_cost": 1.2444121377246156,
+        "ir_w_cost": 0.5912836003599028,
+        "tracking_error": 0.16142015600749313,
+        "max_dd_excess_w_cost": -0.13541987181377135,
+        "ann_turnover": 84.58626111389428,
+        "total_cost_drag": 0.09082243751110468
+      },
+      "15_20bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.20680497219343086,
+        "ann_excess_w_cost_comp": 0.041137754340152766,
+        "ann_excess_wo_cost_arith": 0.2010114558927001,
+        "ann_excess_w_cost_arith": 0.05328280095802461,
+        "ir_wo_cost": 1.2450845522844223,
+        "ir_w_cost": 0.3301315672646291,
+        "tracking_error": 0.16139868537719634,
+        "max_dd_excess_w_cost": -0.14767793033220644,
+        "ann_turnover": 84.55989404989056,
+        "total_cost_drag": 0.12721078619374845
+      }
+    },
+    "Res_Cond_3D_g0.75": {
+      "0_0bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.09711406973784098,
+        "ann_excess_w_cost_comp": 0.09697623514077813,
+        "ann_excess_wo_cost_arith": 0.1055263741792364,
+        "ann_excess_w_cost_arith": 0.10540068780003169,
+        "ir_wo_cost": 0.6574074246840004,
+        "ir_w_cost": 0.6566245531598289,
+        "tracking_error": 0.16051895606525715,
+        "max_dd_excess_w_cost": -0.16258783676328525,
+        "ann_turnover": 84.3699128622404,
+        "total_cost_drag": 0.00010822993764854591
+      },
+      "3_8bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.0971261130657115,
+        "ann_excess_w_cost_comp": 0.04771735006977096,
+        "ann_excess_wo_cost_arith": 0.10553740946921326,
+        "ann_excess_w_cost_arith": 0.05944365754617362,
+        "ir_wo_cost": 0.6574762387372983,
+        "ir_w_cost": 0.3703659832043833,
+        "tracking_error": 0.16049977655040243,
+        "max_dd_excess_w_cost": -0.17370411616138082,
+        "ann_turnover": 84.30933807349062,
+        "total_cost_drag": 0.039691841933728586
+      },
+      "5_10bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.0974530758827934,
+        "ann_excess_w_cost_comp": 0.030522181707515417,
+        "ann_excess_wo_cost_arith": 0.10583153926873168,
+        "ann_excess_w_cost_arith": 0.04288914129862817,
+        "ir_wo_cost": 0.6594085226492435,
+        "ir_w_cost": 0.26727017197282804,
+        "tracking_error": 0.16047111049484597,
+        "max_dd_excess_w_cost": -0.17769202860734923,
+        "ann_turnover": 84.28611328455179,
+        "total_cost_drag": 0.054200398252033544
+      },
+      "10_15bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.09723162953701592,
+        "ann_excess_w_cost_comp": -0.01215418470775731,
+        "ann_excess_wo_cost_arith": 0.10563631115279747,
+        "ann_excess_w_cost_arith": 0.0006004295498003566,
+        "ir_wo_cost": 0.6580225442910624,
+        "ir_w_cost": 0.0037409498799718414,
+        "tracking_error": 0.16050189632716386,
+        "max_dd_excess_w_cost": -0.18763270097780138,
+        "ann_turnover": 84.23816943071425,
+        "total_cost_drag": 0.09044756471369195
+      },
+      "15_20bps": {
+        "trading_days": 217,
+        "ann_excess_wo_cost_comp": 0.09714751149397549,
+        "ann_excess_w_cost_comp": -0.05291551866531774,
+        "ann_excess_wo_cost_arith": 0.1055577301939095,
+        "ann_excess_w_cost_arith": -0.04153363074557532,
+        "ir_wo_cost": 0.6575835302371291,
+        "ir_w_cost": -0.25880881452814447,
+        "tracking_error": 0.16047996982366572,
+        "max_dd_excess_w_cost": -0.1973577575122485,
+        "ann_turnover": 84.1958852834828,
+        "total_cost_drag": 0.1266620052534453
+      }
+    }
+  }
+}

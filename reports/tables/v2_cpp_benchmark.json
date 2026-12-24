@@ -1,0 +1,27 @@
+{
+  "n_stock_session_rows": 361333,
+  "n_complete_stock_days": 355734,
+  "n_stocks": 422,
+  "n_bars_matrix": 17343984,
+  "io_load_seconds": 4.159,
+  "kernel_compute_seconds": {
+    "python_loop_10k_subset": 0.3629,
+    "python_loop_extrapolated_full": 13.113,
+    "numpy_pandas_rolling": 0.1124,
+    "cpp17_1thread": 0.0476,
+    "cpp17_8threads": 0.0118
+  },
+  "end_to_end_seconds": {
+    "io_plus_numpy_pandas": 4.271,
+    "io_plus_cpp17_8threads": 4.17
+  },
+  "kernel_speedup": {
+    "cpp1t_vs_python_loop": 275.4,
+    "cpp8t_vs_python_loop": 1110.5,
+    "cpp1t_vs_numpy_pandas": 2.4,
+    "cpp8t_vs_numpy_pandas": 9.5
+  },
+  "max_abs_diff_vs_numpy_pandas": 1.1657341758564144e-15,
+  "max_abs_diff_1t_vs_8t": 0.0,
+  "parity_pass_lt_1e12": true
+}

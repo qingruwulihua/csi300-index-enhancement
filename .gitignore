@@ -1,0 +1,47 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+
+# Market data and generated artifacts (never commit)
+data/raw/
+data/processed/
+data/v4/
+data/v5/
+data/v6/
+data/v7/
+*.parquet
+*.npz
+*.npy
+*.pkl
+*.h5
+*.feather
+*.arrow
+*.bin
+*.db
+*.sqlite
+*.ckpt
+*.pt
+*.pth
+*.zip
+*.gz
+*.so
+*.dylib
+reports/**/runs/
+reports/**/*.csv.gz
+*.log
+*.sha256
+SHA256SUMS.txt
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+*.pem
+*.key
+id_rsa*

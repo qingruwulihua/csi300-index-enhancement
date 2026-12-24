@@ -1,0 +1,6 @@
+qlib_release: "2026-11-29"
+periods:
+  train: ["2022-01-01", "2023-12-31"]
+  dev_folds: ["2024", "2025"]
+  test: ["2026-01-01", "2026-11-27"]
+minimum_minute_coverage: 0.95

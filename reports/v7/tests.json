@@ -1,0 +1,254 @@
+{
+  "guard_Main_vs_passive": {
+    "t_stat": 1.4855990473925533,
+    "n_periods": 702
+  },
+  "guard_Main_vs_V6early": {
+    "t_stat": 0.404555657806831,
+    "n_periods": 702
+  },
+  "guard_Main_vs_V6late": {
+    "t_stat": 0.19763743694499866,
+    "n_periods": 702
+  },
+  "guard_Main_vs_shift": {
+    "t_stat": 0.25963432497078104,
+    "n_periods": 702
+  },
+  "guard_Main_vs_V6early_direct": {
+    "t_stat": 0.4113781236330818,
+    "n_periods": 702
+  },
+  "guard_Shift_vs_V6early": {
+    "t_stat": 0.8780519542232051,
+    "n_periods": 702
+  },
+  "guard_Prior5_vs_passive": {
+    "t_stat": 1.422128755446625,
+    "n_periods": 702
+  },
+  "guard_Prior5_vs_V6early": {
+    "t_stat": 0.2436888786267306,
+    "n_periods": 702
+  },
+  "guard_Open5_vs_passive": {
+    "t_stat": 1.7647858588171004,
+    "n_periods": 702
+  },
+  "guard_Open5_vs_V6early": {
+    "t_stat": 0.6911241911129705,
+    "n_periods": 702
+  },
+  "guard_Fast_vs_passive": {
+    "t_stat": 1.2241803584506818,
+    "n_periods": 702
+  },
+  "guard_Fast_vs_V6early": {
+    "t_stat": -0.10562856669673087,
+    "n_periods": 702
+  },
+  "guard_NewOnly_vs_passive": {
+    "t_stat": 0.669530791391151,
+    "n_periods": 702
+  },
+  "guard_NewOnly_vs_V6early": {
+    "t_stat": -0.6812292041015746,
+    "n_periods": 702
+  },
+  "guard_Open5_vs_Prior5": {
+    "t_stat": 1.002151661221939,
+    "n_periods": 702
+  },
+  "guard_Main_vs_Fast": {
+    "t_stat": 0.9765442492259069,
+    "n_periods": 702
+  },
+  "cost5_Main_vs_passive": {
+    "t_stat": 1.5329607896995001,
+    "n_periods": 702
+  },
+  "cost5_Main_vs_V6early": {
+    "t_stat": 0.3235917092590818,
+    "n_periods": 702
+  },
+  "cost5_Main_vs_V6late": {
+    "t_stat": 0.25373134309557605,
+    "n_periods": 702
+  },
+  "cost5_Main_vs_shift": {
+    "t_stat": 0.374449366626784,
+    "n_periods": 702
+  },
+  "cost5_Main_vs_V6early_direct": {
+    "t_stat": 0.33472034677588786,
+    "n_periods": 702
+  },
+  "cost5_Shift_vs_V6early": {
+    "t_stat": -0.36811392894054484,
+    "n_periods": 702
+  },
+  "large_Main_vs_passive": {
+    "t_stat": 1.3048238124697353,
+    "n_periods": 702
+  },
+  "large_Main_vs_V6early": {
+    "t_stat": 0.30323415310328955,
+    "n_periods": 702
+  },
+  "large_Main_vs_V6late": {
+    "t_stat": -0.15123315568539325,
+    "n_periods": 702
+  },
+  "large_Main_vs_shift": {
+    "t_stat": 0.1750946504579529,
+    "n_periods": 702
+  },
+  "large_Main_vs_V6early_direct": {
+    "t_stat": 0.35530821285929387,
+    "n_periods": 702
+  },
+  "large_Shift_vs_V6early": {
+    "t_stat": 0.7385797617172062,
+    "n_periods": 702
+  },
+  "guard_ShiftGuard_vs_Passive": {
+    "t_stat": 1.7648460759092532,
+    "n_periods": 702
+  },
+  "guard_ShiftGuard_vs_Early": {
+    "t_stat": 0.39003715621049034,
+    "n_periods": 702
+  },
+  "guard_ShiftGuard_vs_Shift": {
+    "t_stat": 0.08788286440912883,
+    "n_periods": 702
+  },
+  "guard_MainGuard_vs_Passive": {
+    "t_stat": 1.8327256246660006,
+    "n_periods": 702
+  },
+  "guard_MainGuard_vs_Early": {
+    "t_stat": 0.6515463587816752,
+    "n_periods": 702
+  },
+  "guard_MainGuard_vs_Main": {
+    "t_stat": 0.6678701733190113,
+    "n_periods": 702
+  },
+  "guard_MainGuard_vs_ShiftGuard": {
+    "t_stat": 0.5947287366105144,
+    "n_periods": 702
+  },
+  "guard_Open5Guard_vs_Passive": {
+    "t_stat": 2.131380213741435,
+    "n_periods": 702
+  },
+  "guard_Open5Guard_vs_Early": {
+    "t_stat": 1.046731221650025,
+    "n_periods": 702
+  },
+  "guard_Open5Guard_vs_Open5": {
+    "t_stat": 1.185127403644733,
+    "n_periods": 702
+  },
+  "guard_Open5Guard_vs_ShiftGuard": {
+    "t_stat": 1.0466026092661105,
+    "n_periods": 702
+  },
+  "guard_ShiftProtect_vs_Passive": {
+    "t_stat": 2.061053356072499,
+    "n_periods": 702
+  },
+  "guard_ShiftProtect_vs_Early": {
+    "t_stat": 0.6257549383322503,
+    "n_periods": 702
+  },
+  "guard_ShiftProtect_vs_Shift": {
+    "t_stat": 0.4168310052113993,
+    "n_periods": 702
+  },
+  "guard_MainProtect_vs_Passive": {
+    "t_stat": 1.544513378489504,
+    "n_periods": 702
+  },
+  "guard_MainProtect_vs_Early": {
+    "t_stat": -0.09613346883503303,
+    "n_periods": 702
+  },
+  "guard_MainProtect_vs_Main": {
+    "t_stat": -0.6784981193936974,
+    "n_periods": 702
+  },
+  "guard_MainProtect_vs_ShiftProtect": {
+    "t_stat": -0.5030346131155442,
+    "n_periods": 702
+  },
+  "guard_Open5Protect_vs_Passive": {
+    "t_stat": 1.7854912323071361,
+    "n_periods": 702
+  },
+  "guard_Open5Protect_vs_Early": {
+    "t_stat": 0.17953728664652788,
+    "n_periods": 702
+  },
+  "guard_Open5Protect_vs_Open5": {
+    "t_stat": -0.9467687459622884,
+    "n_periods": 702
+  },
+  "guard_Open5Protect_vs_ShiftProtect": {
+    "t_stat": -0.19233347168473214,
+    "n_periods": 702
+  },
+  "cost5_Open5Guard_vs_Passive": {
+    "t_stat": 1.8616192436954118,
+    "n_periods": 702
+  },
+  "cost5_Open5Guard_vs_ShiftGuard": {
+    "t_stat": 0.5881064935023889,
+    "n_periods": 702
+  },
+  "cost5_Open5Guard_vs_Early": {
+    "t_stat": 0.6483097307456633,
+    "n_periods": 702
+  },
+  "large_Open5Guard_vs_Passive": {
+    "t_stat": 1.7164430979370882,
+    "n_periods": 702
+  },
+  "large_Open5Guard_vs_ShiftGuard": {
+    "t_stat": 0.46861366802882376,
+    "n_periods": 702
+  },
+  "large_Open5Guard_vs_Early": {
+    "t_stat": 0.9087354740587221,
+    "n_periods": 702
+  },
+  "delay10_Open5Guard_vs_Passive": {
+    "t_stat": 2.1634737201977288,
+    "n_periods": 702
+  },
+  "delay10_Open5Guard_vs_ShiftGuard": {
+    "t_stat": 0.8287627318572461,
+    "n_periods": 702
+  },
+  "cost10_Open5Guard_vs_Passive": {
+    "t_stat": 1.687296666732748,
+    "n_periods": 702
+  },
+  "cost10_Open5Guard_vs_ShiftGuard": {
+    "t_stat": 0.012651880529003356,
+    "n_periods": 702
+  },
+  "guard_Open5Guard_vs_Late": {
+    "t_stat": 0.8722885926917543,
+    "n_periods": 702
+  },
+  "guard_Open5Guard_cash_adjusted": {
+    "t_stat": 1.872933755718143,
+    "n_periods": 702
+  },
+  "guard_Shift_vs_Passive": {
+    "t_stat": 1.5887131048336136,
+    "n_periods": 702
+  }
+}

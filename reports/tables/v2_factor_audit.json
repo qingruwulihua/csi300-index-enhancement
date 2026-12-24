@@ -1,0 +1,15 @@
+{
+  "reference_max_abs_diff": 1.1657341758564144e-15,
+  "threads_max_abs_diff": 0.0,
+  "dev_prefix_factor_max_abs_diff": 0.0,
+  "dev_prefix_tensor_max_abs_diff": 0.0,
+  "dev_complete_stock_days": 290398,
+  "dev_feature_counts": {
+    "tail_ret_orth": 290398,
+    "tail_amt_abn_20d": 288308,
+    "tail_shock_x_abn_vol": 288308,
+    "tail_ret_ewma_5d": 290398,
+    "tail_ret_dev_5d": 289993,
+    "tail_vol_ratio": 290398
+  }
+}
